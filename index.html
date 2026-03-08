@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="cal-header">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous month">&#8249;</button>
+      <h1 class="cal-title" id="calTitle"></h1>
+      <button class="nav-btn" id="nextBtn" aria-label="Next month">&#8250;</button>
+    </header>
+
+    <div class="cal-grid">
+      <div class="day-label">Sun</div>
+      <div class="day-label">Mon</div>
+      <div class="day-label">Tue</div>
+      <div class="day-label">Wed</div>
+      <div class="day-label">Thu</div>
+      <div class="day-label">Fri</div>
+      <div class="day-label">Sat</div>
+      <!-- Day cells injected by app.js -->
+    </div>
+  </div>
+
+  <!-- Event Modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalHeading" hidden>
+    <div class="modal">
+      <header class="modal-header">
+        <h2 id="modalHeading">Add Event</h2>
+        <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
+      </header>
+      <form id="eventForm" novalidate>
+        <div class="form-group">
+          <label for="eventTitle">Title <span aria-hidden="true">*</span></label>
+          <input type="text" id="eventTitle" placeholder="Event title" autocomplete="off" />
+          <span class="field-error" id="titleError"></span>
+        </div>
+        <div class="form-group">
+          <label for="eventDate">Date <span aria-hidden="true">*</span></label>
+          <input type="date" id="eventDate" />
+          <span class="field-error" id="dateError"></span>
+        </div>
+        <div class="form-group">
+          <label for="eventTime">Time <span class="optional">(optional)</span></label>
+          <input type="time" id="eventTime" />
+        </div>
+        <div class="form-group">
+          <label for="eventDesc">Description <span class="optional">(optional)</span></label>
+          <textarea id="eventDesc" rows="3" placeholder="Add a description…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Color</label>
+          <div class="color-picker" id="colorPicker" role="group" aria-label="Event color">
+            <button type="button" class="color-swatch" data-color="#4f8ef7" style="background:#4f8ef7" aria-label="Blue"></button>
+            <button type="button" class="color-swatch" data-color="#e05252" style="background:#e05252" aria-label="Red"></button>
+            <button type="button" class="color-swatch" data-color="#38b48b" style="background:#38b48b" aria-label="Green"></button>
+            <button type="button" class="color-swatch" data-color="#f5a623" style="background:#f5a623" aria-label="Orange"></button>
+            <button type="button" class="color-swatch" data-color="#9b59b6" style="background:#9b59b6" aria-label="Purple"></button>
+            <button type="button" class="color-swatch" data-color="#1abc9c" style="background:#1abc9c" aria-label="Teal"></button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger" id="deleteBtn" hidden>Delete</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveBtn">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

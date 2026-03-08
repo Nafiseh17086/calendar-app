@@ -1,0 +1,233 @@
+/* ── Custom properties ─────────────────────────────── */
+:root {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --border: #e0e0e0;
+  --text: #1a1a2e;
+  --text-muted: #888;
+  --primary: #4f8ef7;
+  --danger: #e05252;
+  --today-bg: #eef3fe;
+  --today-border: #4f8ef7;
+  --other-month: #c8c8d0;
+  --radius: 8px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.13);
+  --cell-min-h: 90px;
+}
+
+/* ── Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ── App shell ─────────────────────────────────────── */
+.app { max-width: 900px; margin: 24px auto; padding: 0 12px 40px; }
+
+/* ── Header ────────────────────────────────────────── */
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.cal-title { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.01em; }
+.nav-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1.6rem;
+  line-height: 1;
+  width: 38px; height: 38px;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.15s;
+}
+.nav-btn:hover { background: var(--bg); }
+
+/* ── Grid ──────────────────────────────────────────── */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.day-label {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 6px 0;
+}
+
+/* ── Day cells ─────────────────────────────────────── */
+.day-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: var(--cell-min-h);
+  padding: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  overflow: hidden;
+}
+.day-cell:hover { border-color: var(--primary); }
+.day-cell.today { background: var(--today-bg); border-color: var(--today-border); }
+.day-cell.other-month { background: #fafafa; }
+.day-cell.other-month .day-number { color: var(--other-month); }
+
+.day-number {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: inline-block;
+  width: 24px; height: 24px;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 50%;
+}
+.day-cell.today .day-number {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ── Event chips ───────────────────────────────────── */
+.event-chip {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.event-chip:hover { filter: brightness(0.88); }
+
+/* ── Modal overlay ─────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-overlay[hidden] { display: none; }
+
+/* ── Modal dialog ──────────────────────────────────── */
+.modal {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  animation: slideIn 0.2s ease;
+}
+@keyframes slideIn {
+  from { transform: translateY(-16px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.modal-header h2 { font-size: 1.1rem; font-weight: 700; }
+.close-btn {
+  background: none; border: none; font-size: 1.5rem;
+  cursor: pointer; color: var(--text-muted); line-height: 1;
+  padding: 2px 6px; border-radius: 4px;
+}
+.close-btn:hover { background: var(--bg); }
+
+/* ── Form ──────────────────────────────────────────── */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+.optional { font-weight: 400; color: var(--text-muted); }
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color 0.15s;
+  resize: vertical;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+}
+.form-group input.invalid,
+.form-group textarea.invalid { border-color: var(--danger); }
+.field-error { display: block; font-size: 0.78rem; color: var(--danger); margin-top: 4px; min-height: 1em; }
+
+/* ── Color picker ──────────────────────────────────── */
+.color-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.color-swatch {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.selected { border-color: #fff; outline: 3px solid var(--text); }
+
+/* ── Modal actions ─────────────────────────────────── */
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 8px;
+}
+.modal-actions-right { display: flex; gap: 8px; }
+.btn {
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: filter 0.15s, background 0.15s;
+}
+.btn:hover { filter: brightness(0.92); }
+.btn-primary  { background: var(--primary); color: #fff; }
+.btn-secondary{ background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+.btn-danger   { background: var(--danger); color: #fff; }
+.btn[hidden]  { display: none; }
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 600px) {
+  .cal-header { flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .cal-title  { order: -1; width: 100%; text-align: center; font-size: 1.1rem; }
+  .day-label  { font-size: 0.65rem; padding: 4px 0; }
+  :root { --cell-min-h: 62px; }
+  .day-cell   { padding: 4px 3px; border-radius: 5px; }
+  .day-number { font-size: 0.72rem; width: 20px; height: 20px; line-height: 20px; }
+  .event-chip { font-size: 0.65rem; padding: 1px 4px; }
+}
